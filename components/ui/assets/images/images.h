@@ -129,6 +129,7 @@ LV_IMAGE_DECLARE(logo_tvp2);
 LV_IMAGE_DECLARE(logo_infuse);
 LV_IMAGE_DECLARE(logo_youtube);
 LV_IMAGE_DECLARE(logo_wppilot);
+LV_IMAGE_DECLARE(logo_primevideo);
 
 #ifdef __cplusplus
 }

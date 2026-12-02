@@ -40,6 +40,7 @@ LOGOS = {
     "infuse": 38,
     "youtube": 38,
     "wppilot": 22,   # napis, nie znak — wysokość jak TVP
+    "primevideo": 20,  # napis z uśmiechem, szeroki jak „pilot” (makieta mockup-appletv-prime)
 }
 
 TAB_ICONS = ["remote", "tv", "appletv", "audio", "home", "settings"]

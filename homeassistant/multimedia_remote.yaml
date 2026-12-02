@@ -181,6 +181,7 @@ script:
             - { id: "com.google.ios.youtube", label: "YouTube" }
             # Na Apple TV ta aplikacja nazywa się „Pilot WP”, nie „WP Pilot”.
             - { id: "pl.pilotwp.appletv", label: "Pilot WP" }
+            - { id: "com.amazon.aiv.AIVApp", label: "Prime Video" }
 
       # Główne światło pomieszczeń (ADR 0014). `room` to kafelek na pilocie (salon,
       # kuchnia, przedpokoj, biuro, lazienka, sypialnia), `id` to klucz w poleceniach

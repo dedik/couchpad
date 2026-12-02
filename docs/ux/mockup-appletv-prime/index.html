@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apple TV — kafelek Prime Video</title>
+<style>
+  :root { --bg:#16181c; --fg:#e8eaee; --muted:#8a919c; --accent:#ff8200; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:14px/1.5 system-ui,-apple-system,sans-serif; padding:24px 16px 64px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  h2 { font-size:16px; margin:40px 0 4px; }
+  p.lead, p.note { color:var(--muted); margin:0 0 16px; max-width:900px; }
+  .row { display:flex; flex-wrap:wrap; gap:28px; align-items:flex-start; }
+  figure { margin:0; }
+  figcaption { color:var(--muted); font-size:12px; margin-top:6px; }
+  figcaption b { color:var(--fg); }
+  .rec { color:var(--accent); font-weight:600; }
+
+  /* --- ekran: zrzut 1:1 jako tło, nowe kafelki nałożone w pikselach panelu --- */
+  .screen { position:relative; overflow:hidden; border-radius:10px;
+            box-shadow:0 0 0 1px #2a2e35; background-size:100% 100%; }
+  .screen.p { width:480px; height:800px; }
+  .screen.l { width:800px; height:480px; }
+  .cover { position:absolute; }
+  .tile { position:absolute; display:flex; align-items:center; justify-content:center;
+          background:#101818; border:1px solid #313439; border-radius:12px; }
+  .tile.sel-dark  { background:#080808; border-color:#ff8200; }
+  .tile.sel-light { background:#c6cfce; border-color:#e78a10; }
+  .tile.light-edge { border-color:#dedfe7; }
+  .tile img { display:block; }
+  .tile.new::after { content:"NOWY"; position:absolute; top:-9px; right:-6px; font:700 8px/1 system-ui;
+          letter-spacing:.06em; color:#000; background:var(--accent); padding:3px 4px; border-radius:4px; }
+  .clean .tile.new::after { display:none; }
+
+  /* --- porównanie logo --- */
+  .swatches { display:flex; gap:12px; }
+  .sw { position:relative; width:80px; height:80px; }
+  .sw .tile { inset:0; }
+  .variant { background:#1d2026; border-radius:12px; padding:14px; }
+  .variant h3 { margin:0 0 10px; font-size:14px; }
+  .zoom { image-rendering:pixelated; }
+</style>
+</head>
+<body>
+
+<h1>Zakładka Apple TV — czwarty kafelek: Prime Video</h1>
+<p class="lead">Makieta do akceptacji. Tła to aktualne zrzuty panelu 1:1 (480 × 800 i 800 × 480); kafelki
+narysowane w tych samych wymiarach co w firmware (80 × 80, odstęp 8, promień 12, tło <code>#101818</code>,
+ramka <code>#313439</code>). Znaczek „NOWY” jest tylko w makiecie.</p>
+
+<!-- ===================================================================== -->
+<h2>1. Logo — wariant kolorystyczny</h2>
+<p class="note">Kafelki aplikacji mają ciemne tło w obu motywach. Logo Prime Video z Simple Icons (CC0) ma
+oficjalnie granatowy kolor <code>#1F2E3E</code> — na tym tle niewidoczny, więc proponuję jak w ikonie aplikacji
+Prime Video na Apple TV: biały napis, niebieski uśmiech. Szerokość 64 px — optycznie równo z napisem „pilot” obok (ten ma 60 px, ale wyższe litery).
+Trzy stany: zwykły, zaznaczony (ciemny motyw), zaznaczony (jasny motyw).</p>
+<div class="row">
+  <div class="variant">
+    <h3>A. Biały napis + niebieski uśmiech <span class="rec">(polecam)</span></h3>
+    <div class="swatches">
+      <div class="sw"><div class="tile"><img src="primevideo-white.svg" width="64"></div></div>
+      <div class="sw"><div class="tile sel-dark"><img src="primevideo-white.svg" width="64"></div></div>
+      <div class="sw"><div class="tile sel-light"><img src="primevideo-white.svg" width="64"></div></div>
+    </div>
+  </div>
+  <div class="variant">
+    <h3>B. Całe niebieskie</h3>
+    <div class="swatches">
+      <div class="sw"><div class="tile"><img src="primevideo-blue.svg" width="64"></div></div>
+      <div class="sw"><div class="tile sel-dark"><img src="primevideo-blue.svg" width="64"></div></div>
+      <div class="sw"><div class="tile sel-light"><img src="primevideo-blue.svg" width="64"></div></div>
+    </div>
+  </div>
+  <div class="variant">
+    <h3>C. Całe białe (jak „pilot”)</h3>
+    <div class="swatches">
+      <div class="sw"><div class="tile"><img src="primevideo-mono.svg" width="64"></div></div>
+      <div class="sw"><div class="tile sel-dark"><img src="primevideo-mono.svg" width="64"></div></div>
+      <div class="sw"><div class="tile sel-light"><img src="primevideo-mono.svg" width="64"></div></div>
+    </div>
+  </div>
+</div>
+<p class="note" style="margin-top:12px">Uwaga: w jasnym motywie zaznaczony kafelek ma jasnoszare tło, więc biały
+napis (A, C — i już dziś „pilot”) traci kontrast. B jest czytelne zawsze, ale gryzie się z białym „pilot” obok.
+Przy A/C mogę przy okazji poprawić zaznaczenie w jasnym motywie (np. ciemne tło + pomarańczowa ramka, jak w ciemnym).</p>
+
+<!-- ===================================================================== -->
+<h2>2. Pion — cztery kafelki w rzędzie</h2>
+<p class="note">Rząd ma dziś miejsce na pięć kafelków (szerokość kafelka liczona jest jako ⅕ treści), więc czwarty
+wchodzi bez zmiany rozmiaru: 4 × 80 + 3 × 8 = 344 px, wyśrodkowane. Reszta ekranu bez zmian.</p>
+<div class="row">
+  <figure>
+    <div class="screen p" style="background-image:url(../../screenshots/03-appletv.png)">
+      <div class="cover" style="left:96px;top:76px;width:288px;height:92px;background:#080808"></div>
+      <div class="tile" style="left:68px;top:81px;width:80px;height:80px"><img src="../mockup-pulpit/assets/infuse.svg" height="38"></div>
+      <div class="tile" style="left:156px;top:81px;width:80px;height:80px"><img src="../mockup-pulpit/assets/youtube.svg" height="38"></div>
+      <div class="tile" style="left:244px;top:81px;width:80px;height:80px"><img src="../mockup-pulpit/assets/wppilot.svg" height="22"></div>
+      <div class="tile new" style="left:332px;top:81px;width:80px;height:80px"><img src="primevideo-white.svg" width="64"></div>
+    </div>
+    <figcaption><b>Pion, ciemny</b> — Infuse · YouTube · pilot · Prime Video</figcaption>
+  </figure>
+  <figure>
+    <div class="screen p" style="background-image:url(../../screenshots/light/03-appletv.png)">
+      <div class="cover" style="left:96px;top:76px;width:288px;height:92px;background:#eff3f7"></div>
+      <div class="tile light-edge" style="left:68px;top:81px;width:80px;height:80px"><img src="../mockup-pulpit/assets/infuse.svg" height="38"></div>
+      <div class="tile light-edge" style="left:156px;top:81px;width:80px;height:80px"><img src="../mockup-pulpit/assets/youtube.svg" height="38"></div>
+      <div class="tile light-edge" style="left:244px;top:81px;width:80px;height:80px"><img src="../mockup-pulpit/assets/wppilot.svg" height="22"></div>
+      <div class="tile light-edge new" style="left:332px;top:81px;width:80px;height:80px"><img src="primevideo-white.svg" width="64"></div>
+    </div>
+    <figcaption><b>Pion, jasny</b></figcaption>
+  </figure>
+</div>
+
+<!-- ===================================================================== -->
+<h2>3. Poziom — dwie możliwości</h2>
+<p class="note">Kolumna po lewej ma 260 px szerokości. Cztery kafelki w rzędzie dają 59 px na kafelek — napisy
+„pilot” i „prime video” trzeba wtedy zmniejszyć do ~44 px. Siatka 2 × 2 wykorzystuje pustą przestrzeń nad
+przyciskiem Menu i zostawia logo w tych samych rozmiarach co w pionie.</p>
+<div class="row">
+  <figure>
+    <div class="screen l" style="background-image:url(../../screenshots/landscape/03-appletv.png)">
+      <div class="cover" style="left:100px;top:74px;width:276px;height:154px;background:#080808"></div>
+      <div class="tile" style="left:108px;top:81px;width:59px;height:80px"><img src="../mockup-pulpit/assets/infuse.svg" height="32"></div>
+      <div class="tile sel-dark" style="left:175px;top:81px;width:59px;height:80px"><img src="../mockup-pulpit/assets/youtube.svg" height="32"></div>
+      <div class="tile" style="left:242px;top:81px;width:59px;height:80px"><img src="../mockup-pulpit/assets/wppilot.svg" width="44"></div>
+      <div class="tile new" style="left:309px;top:81px;width:59px;height:80px"><img src="primevideo-white.svg" width="44"></div>
+    </div>
+    <figcaption><b>3a. Rząd 4 × (59 × 80)</b> — mniejsze logo, pusta przestrzeń zostaje</figcaption>
+  </figure>
+  <figure>
+    <div class="screen l" style="background-image:url(../../screenshots/landscape/03-appletv.png)">
+      <div class="cover" style="left:100px;top:74px;width:276px;height:154px;background:#080808"></div>
+      <div class="tile" style="left:108px;top:81px;width:126px;height:67px"><img src="../mockup-pulpit/assets/infuse.svg" height="38"></div>
+      <div class="tile sel-dark" style="left:242px;top:81px;width:126px;height:67px"><img src="../mockup-pulpit/assets/youtube.svg" height="38"></div>
+      <div class="tile" style="left:108px;top:156px;width:126px;height:67px"><img src="../mockup-pulpit/assets/wppilot.svg" height="22"></div>
+      <div class="tile new" style="left:242px;top:156px;width:126px;height:67px"><img src="primevideo-white.svg" width="64"></div>
+    </div>
+    <figcaption><b>3b. Siatka 2 × 2 (126 × 67)</b> <span class="rec">(polecam)</span> — logo jak w pionie, kolumna wypełniona równo</figcaption>
+  </figure>
+</div>
+
+<h2>Co dalej po akceptacji</h2>
+<p class="note">Bundle id Prime Video odczytam z Apple TV (<code>media_player.browse_media</code>, jak pozostałe —
+nie zgaduję), dodam kafelek w <code>domain/appletv_apps.hpp</code> i ekranie, logo przez
+<code>tools/gen_assets.py</code>, ten sam kafelek w aplikacji na Androida, potem świeże zrzuty we wszystkich wariantach.</p>
+
+</body>
+</html>

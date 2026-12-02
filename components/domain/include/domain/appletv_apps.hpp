@@ -18,13 +18,15 @@ struct AppleTvTile {
     const char* bundle_id;   // `app_id` z Home Assistanta
 };
 
-inline constexpr std::size_t kAppleTvTileCount = 3;
+inline constexpr std::size_t kAppleTvTileCount = 4;
 
 inline constexpr AppleTvTile kAppleTvTiles[kAppleTvTileCount] = {
     // Odczytane z Apple TV w salonie 2026-10-31 (media_player.browse_media).
     {"infuse", "com.firecore.infuse"},
     {"youtube", "com.google.ios.youtube"},
     {"wppilot", "pl.pilotwp.appletv"},
+    // Odczytane z Apple TV w salonie 2026-12-02 (media_player.browse_media).
+    {"primevideo", "com.amazon.aiv.AIVApp"},
 };
 
 // Identyfikator, pod którym kafelek szuka aplikacji w snapshocie. Dopóki bundle id

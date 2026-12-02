@@ -57,6 +57,7 @@ name the app appears in `source_list`.
 | Infuse | Infuse | `Infuse` | `com.firecore.infuse` | `play_media` — confirmed 2026-10-31 |
 | YouTube | YouTube | `YouTube` | `com.google.ios.youtube` | `play_media` (not tested separately) |
 | WP Pilot | — | `Pilot WP` | `pl.pilotwp.appletv` | `play_media` (not tested separately) |
+| Prime Video | — | `Prime Video` | `com.amazon.aiv.AIVApp` | `play_media` (read via `browse_media` 2026-12-02) |
 
 Note: the WP Pilot app appears on the Apple TV as **"Pilot WP"**. Names in `source_list`
 may contain non-breaking spaces (e.g. `App Store`), so we compare them byte for byte.

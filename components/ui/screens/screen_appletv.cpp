@@ -18,6 +18,7 @@ const widgets::TileSpec kApps[domain::kAppleTvTileCount] = {
     {&logo_infuse, nullptr, nullptr},
     {&logo_youtube, nullptr, nullptr},
     {&logo_wppilot, nullptr, nullptr},
+    {&logo_primevideo, nullptr, nullptr},
 };
 
 
@@ -154,8 +155,12 @@ namespace {
 // Poziom (makieta docs/ux/mockup-landscape, bez karty odtwarzania): po lewej aplikacje
 // i trzy akcje jedna pod drugą, po prawej gładzik. Treść 672 × 383 px:
 // kolumna 260 + odstęp 16 + gładzik w 396 px.
+// Aplikacje w siatce 2 × 2 (makieta docs/ux/mockup-appletv-prime): cztery w rzędzie
+// dawałyby 59 px na kafelek i za małe napisy. Dwa rzędy po 63 px wypełniają kolumnę
+// nad akcjami: 383 − 3 × 72 (akcje) − 4 × 8 (odstępy) = 135 = 2 × 63 + 8.
 constexpr int32_t kWideColumn = 260;
-constexpr int32_t kWideAppTileH = 80;
+constexpr int32_t kWideAppColumns = 2;
+constexpr int32_t kWideAppTileH = 63;
 constexpr int32_t kWideTrackpadSize = 360;
 
 void build_appletv_landscape(Context& context) {
@@ -163,8 +168,7 @@ void build_appletv_landscape(Context& context) {
     widgets::make_split(screen.section, theme::kS4);
     lv_obj_t* column = widgets::make_pane(screen.section, kWideColumn, theme::kS2);
 
-    constexpr auto kAppCount = static_cast<int32_t>(domain::kAppleTvTileCount);
-    screen.apps = widgets::make_tiles(column, kApps, domain::kAppleTvTileCount, kAppCount,
+    screen.apps = widgets::make_tiles(column, kApps, domain::kAppleTvTileCount, kWideAppColumns,
                                       kWideAppTileH, &on_app, &context);
 
     widgets::make_spacer(column);
@@ -199,7 +203,7 @@ void build_appletv(Context& context, lv_obj_t* parent) {
     }
 
     // Aplikacje nad gładzikiem, w rozmiarze skrótów kanałów TV (pięć na szerokość):
-    // trzy kafelki wyśrodkowane, nie rozciągnięte na cały rząd.
+    // cztery kafelki wyśrodkowane, nie rozciągnięte na cały rząd.
     lv_obj_t* apps_row = widgets::make_fill(screen.section);
     lv_obj_set_flex_grow(apps_row, 0);
     lv_obj_set_height(apps_row, kAppTileH);
